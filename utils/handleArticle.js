@@ -1,5 +1,6 @@
 const config = require('../config.json');
 const axios = require('axios');
+const { sendWithToken } = require('./clientAccessToken');
 
 /**
   * @desc makes request to news_articles api 
@@ -87,7 +88,7 @@ const getCuratorenApiParams = (cdbid, meta) => {
 */
 
 const createArticle = (res, cdbid, meta) => {
-    axios({
+    sendWithToken({
       method: 'post',
       headers: { 'content-type': 'application/json' },
       url: config.api + '/news_articles',
@@ -112,7 +113,7 @@ const createArticle = (res, cdbid, meta) => {
 */
 
 const updateArticle = (res, id, cdbid, meta) => {
-    axios({
+    sendWithToken({
       method: 'put',
       headers: { 'content-type': 'application/json' },
       url: config.api + '/news_articles/' + id,
