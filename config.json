@@ -1,5 +1,10 @@
 {
   "api": "https://curator-test.uitdatabank.be",
+  "oauth": {
+    "tokenUrl": "https://account-test.uitid.be/realms/uitid/protocol/openid-connect/token",
+    "clientId": "",
+    "clientSecret": ""
+  },
   "publishers": [
     {
       "name": "BILL",
